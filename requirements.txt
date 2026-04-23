@@ -2,6 +2,7 @@ flask
 requests
 yfinance
 python-dotenv
+gunicorn
 
 # Database
 psycopg2-binary
