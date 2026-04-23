@@ -1,0 +1,14 @@
+flask
+requests
+yfinance
+python-dotenv
+
+# Database
+psycopg2-binary
+
+# Scheduler
+apscheduler
+pytz
+
+# News fallback (optional but recommended)
+feedparser

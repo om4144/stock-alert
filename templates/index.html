@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockPulse · Live Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      <span>StockPulse</span>
+    </div>
+    <div class="header-right">
+      <span id="live-clock"></span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="eyebrow">BSE · NSE · Live Tracker</p>
+    <h1 id="hero-title">Track Any Stock</h1>
+    <p class="ticker-label" id="hero-sub">Enter your stock details below to begin</p>
+  </section>
+
+  <main>
+
+    <!-- ── Input Form ── -->
+    <section class="form-section" id="form-section">
+      <h2 class="section-heading">Configure Tracker</h2>
+
+      <div class="form-grid">
+
+        <div class="field field-full">
+          <label for="stock_name">Stock Name or Ticker</label>
+          <input
+            type="text"
+            id="stock_name"
+            placeholder="e.g. Reliance Industries, TCS, INFY.NS, Apple"
+            autocomplete="off"
+          />
+          <p class="field-hint">We'll resolve the exact symbol automatically</p>
+        </div>
+
+        <div class="field field-full">
+          <label for="email">Alert Email</label>
+          <input type="email" id="email" placeholder="you@example.com" />
+        </div>
+
+        <div class="field field-half">
+          <label for="lower_limit">
+            Lower Alert Limit
+            <span class="label-hint">(%)</span>
+          </label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">−</span>
+            <input type="number" id="lower_limit" placeholder="5" min="0" step="0.1" />
+            <span class="input-suffix">%</span>
+          </div>
+          <p class="field-hint">Alert when price drops beyond this %</p>
+        </div>
+
+        <div class="field field-half">
+          <label for="upper_limit">
+            Upper Alert Limit
+            <span class="label-hint">(%)</span>
+          </label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">+</span>
+            <input type="number" id="upper_limit" placeholder="5" min="0" step="0.1" />
+            <span class="input-suffix">%</span>
+          </div>
+          <p class="field-hint">Alert when price rises beyond this %</p>
+        </div>
+
+      </div>
+
+      <div class="btn-wrap">
+        <button id="fetch-btn" onclick="fetchData()">
+          <span class="btn-label">Fetch Live Data</span>
+          <span class="btn-loader hidden" id="spinner">●●●</span>
+        </button>
+      </div>
+
+      <div id="error-box" class="error-box hidden"></div>
+    </section>
+
+    <!-- ── Results ── -->
+    <section class="results-section hidden" id="results-section">
+
+      <div class="results-header">
+        <div>
+          <h2 class="results-company" id="res-company">—</h2>
+          <p class="results-ticker" id="res-ticker">—</p>
+        </div>
+        <button class="reset-btn" onclick="resetForm()">← New Search</button>
+      </div>
+
+      <!-- Price cards -->
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-label">Today's Close</span>
+          <span class="card-value" id="today-close">—</span>
+          <span class="card-sub" id="today-date">—</span>
+        </div>
+        <div class="card card-accent" id="card-change">
+          <span class="card-label">Price Change</span>
+          <span class="card-value" id="change-pct">—</span>
+          <span class="card-sub" id="change-dir">—</span>
+        </div>
+        <div class="card">
+          <span class="card-label">Yesterday's Close</span>
+          <span class="card-value" id="yesterday-close">—</span>
+          <span class="card-sub" id="yesterday-date">—</span>
+        </div>
+      </div>
+
+      <!-- Threshold bar -->
+      <div class="threshold-bar" id="threshold-bar">
+        <div class="tbar-labels">
+          <span id="tbar-lower">—</span>
+          <span class="tbar-center">0%</span>
+          <span id="tbar-upper">—</span>
+        </div>
+        <div class="tbar-track">
+          <div class="tbar-zone-danger left"></div>
+          <div class="tbar-zone-safe"></div>
+          <div class="tbar-zone-danger right"></div>
+          <div class="tbar-needle" id="tbar-needle"></div>
+        </div>
+        <p class="tbar-caption">Price change vs. your alert thresholds</p>
+      </div>
+
+      <!-- Alert badge -->
+      <div id="alert-badge" class="alert-badge hidden">
+        <span class="badge-icon">📧</span>
+        <span id="alert-text">Email alert sent!</span>
+      </div>
+
+      <!-- News -->
+      <section class="news-section hidden" id="news-section">
+        <h2 class="news-heading">Latest News</h2>
+        <div id="news-list" class="news-list"></div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Data: <a href="https://www.alphavantage.co" target="_blank">Alpha Vantage</a> &amp; <a href="https://newsapi.org" target="_blank">NewsAPI</a></p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
